@@ -4,6 +4,8 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+import sys
+from shot import Shot
 
 def main():
     pygame.init()
@@ -24,6 +26,8 @@ def main():
     AsteroidField.containers = (updatable)
     asteroid_field = AsteroidField()
 
+    shots = pygame.sprite.Group()
+    Shot.containers = (shots, updatable, drawable)
 
 
     clock = pygame.time.Clock()
@@ -43,6 +47,12 @@ def main():
                 return
         
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if mc.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
 
         screen.fill("black")
         

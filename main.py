@@ -42,6 +42,7 @@ def main():
     running = True
     while running:
         log_state()
+        log_event("asteroid_shot")
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
@@ -53,6 +54,13 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    shot.kill()
+                    asteroid.split()
+        
+        
+                
 
         screen.fill("black")
         
